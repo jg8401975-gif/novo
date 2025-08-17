@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat Dois em Um</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+    .pagina { display: none; }
+    .ativa { display: block; }
+    input { padding: 10px; font-size: 16px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Página Inicial -->
+  <div id="pagina1" class="pagina ativa">
+    <h1>Bem-vindo!</h1>
+    <button onclick="mostrarPagina('pagina2')">Ir para o Texto</button>
+  </div>
+
+  <!-- Página do Texto -->
+  <div id="pagina2" class="pagina">
+    <h2>Aqui está o texto que você quer mostrar</h2>
+    <p>Esse texto pode ser uma mensagem especial, instruções ou o que você quiser.</p>
+    <button onclick="mostrarPagina('pagina3')">Continuar</button>
+  </div>
+
+  <!-- Página do WhatsApp -->
+  <div id="pagina3" class="pagina">
+    <h2>Digite seu número de WhatsApp</h2>
+    <input type="text" id="numero" placeholder="Ex: 5599999999999">
+    <br>
+    <button onclick="enviarNumero()">Enviar</button>
+  </div>
+
+  <script>
+    function mostrarPagina(id) {
+      document.querySelectorAll('.pagina').forEach(p => p.classList.remove('ativa'));
+      document.getElementById(id).classList.add('ativa');
+    }
+
+    function enviarNumero() {
+      let numero = document.getElementById('numero').value;
+      if(numero){
+        // Troque 'SEU_NUMERO' pelo seu WhatsApp real (ex: 5599999999999)
+        let meuNumero = 'SEU_NUMERO';
+        let mensagem = encodeURIComponent(`Oi! Recebi seu número: ${numero}`);
+        // Abre o WhatsApp direto no celular
+        window.location.href = `https://wa.me/${meuNumero}?text=${mensagem}`;
+      } else {
+        alert("Por favor, digite um número!");
+      }
+    }
+  </script>
+
+</body>
+</html>
